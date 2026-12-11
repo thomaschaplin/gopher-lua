@@ -1,3 +1,18 @@
+> **This is a fork of [yuin/gopher-lua](https://github.com/yuin/gopher-lua), kept for
+> [kelp](https://github.com/thomaschaplin/kelp).** It differs from the original only in:
+>
+> - **A fix for [#448](https://github.com/yuin/gopher-lua/issues/448):** a caught error
+>   (`pcall`, `xpcall`) closed the upvalues of every function on the stack, not just the
+>   ones it unwound, so a closure made before the error stopped sharing its variable
+>   with the function still running. The fix is
+>   [#570](https://github.com/yuin/gopher-lua/pull/570), by its author, unchanged;
+>   `upvalue_pcall_test.go` adds tests for it.
+> - **The module path:** `github.com/thomaschaplin/gopher-lua`, so programs can depend on
+>   it without a `replace` directive (which `go install pkg@version` refuses).
+>
+> `master` follows the original; the `kelp` branch and its `v*-kelp.*` tags carry the
+> changes above. Once the fix is released upstream, kelp goes back to the original.
+
 # GopherLua: VM and compiler for Lua in Go.
 
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/yuin/gopher-lua.svg)](https://pkg.go.dev/github.com/yuin/gopher-lua) [![test](https://github.com/yuin/gopher-lua/workflows/test/badge.svg?branch=master&event=push)](https://github.com/yuin/gopher-lua/actions?query=workflow:test) [![Coverage Status](https://coveralls.io/repos/github/yuin/gopher-lua/badge.svg?branch=master)](https://coveralls.io/github/yuin/gopher-lua)
